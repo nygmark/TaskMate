@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskMate — Clickable Prototype</title>
+<style>
+:root{--blue:#5B8DEF;--bg:#F5F7FC;--navy:#202B45;--muted:#7783A3;--line:#E3E8F5;--purple:#B9A7F5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef2ff,#f8f9ff);font-family:Inter,Poppins,Arial,sans-serif;color:var(--navy);display:flex;justify-content:center;min-height:100vh;padding:24px}
+.wrapper{width:min(100%,430px)}.top{display:flex;justify-content:space-between;align-items:center;margin:0 4px 14px}.brand{font-weight:800;font-size:18px}.tag{font-size:11px;color:var(--muted)}
+.phone{background:var(--bg);border:8px solid #202b45;border-radius:34px;overflow:hidden;min-height:790px;box-shadow:0 18px 50px #263a7026;position:relative}
+.status{height:35px;padding:10px 20px 0;display:flex;justify-content:space-between;font-size:11px;font-weight:700;background:transparent}
+.screen{display:none;min-height:745px;padding:18px 22px 92px}.screen.active{display:block}
+.center{text-align:center}.logo{height:100px;width:100px;margin:70px auto 18px;border-radius:28px;background:linear-gradient(135deg,var(--blue),#8eabff);display:grid;place-items:center;color:white;font-size:54px;box-shadow:0 12px 24px #5b8def40}
+h1{font-size:29px;margin:8px 0 4px}h2{font-size:21px;margin:10px 0 8px}h3{font-size:16px;margin:18px 0 12px}.muted{color:var(--muted)}.sub{font-size:13px;color:var(--muted);line-height:1.5}
+.field{width:100%;height:50px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:0 15px;margin:8px 0;color:var(--navy);font-size:14px}
+.btn{border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;padding:15px 18px;width:100%;margin-top:12px;cursor:pointer;font-size:14px}.link{color:var(--blue);font-weight:700;cursor:pointer;background:none;border:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;text-align:center;padding:14px 5px}.stat b{display:block;font-size:23px}.stat small{font-size:10px;color:var(--muted)}
+.hero{background:linear-gradient(135deg,var(--blue),#8eabff);color:white;margin:-18px -22px 20px;padding:22px;border-radius:0 0 24px 24px}.hero .muted{color:#eef3ff}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}.deadline{background:#fff0f4;border-color:#fce1e9}.task{display:flex;align-items:center;gap:11px}.check{width:19px;height:19px;border:2px solid #aab5ce;border-radius:50%;cursor:pointer;flex:none}.check.done{background:#2ca886;border-color:#2ca886;position:relative}.check.done:after{content:"✓";color:white;position:absolute;left:3px;top:-2px;font-size:13px}.tasktext{flex:1;font-size:13px;font-weight:650}.tasktext small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.pill{font-size:10px;padding:5px 8px;border-radius:9px;background:#eaf0ff;color:var(--blue);font-weight:700}
+.tabs{display:flex;gap:7px;margin:16px 0}.tabs button{border:0;border-radius:20px;padding:10px 15px;background:#e8ecf8;color:var(--navy);font-size:12px;cursor:pointer}.tabs button.selected{background:var(--blue);color:#fff}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:74px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center}.bottom button{border:0;background:none;color:#98a3bf;font-size:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}.bottom button strong{font-size:20px}.bottom button.active{color:var(--blue);font-weight:700}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin:18px 0}.calendar span{padding:9px 0;font-size:12px;border-radius:50%}.calendar .day{color:var(--muted);font-size:10px;font-weight:700}.calendar .chosen{background:var(--blue);color:#fff}
+.avatar{width:88px;height:88px;border-radius:50%;background:#e6edff;margin:25px auto 12px;display:grid;place-items:center;color:var(--blue);font-size:36px;font-weight:800}
+.menu{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.footer-note{text-align:center;color:var(--muted);font-size:10px;margin:12px 0}
+@media(max-width:480px){body{padding:8px}.phone{min-height:calc(100vh - 16px);border-width:6px}.screen{min-height:calc(100vh - 57px);}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+ <div class="top"><div class="brand">✓ TaskMate</div><div class="tag">Clickable mobile prototype</div></div>
+ <div class="phone">
+  <div class="status"><span>9:41</span><span>●  Wi-Fi  ▰</span></div>
+
+  <section id="login" class="screen active center">
+   <div class="logo">✓</div><h1>TaskMate</h1><p class="sub">Stay Organized. Stay Ahead.</p>
+   <div style="margin-top:44px"><input class="field" placeholder="✉  Email address" type="email"><input class="field" placeholder="●  Password" type="password"></div>
+   <div class="row"><span></span><button class="link" onclick="alert('Password reset is a visual demo.')">Forgot password?</button></div>
+   <button class="btn" onclick="go('dashboard')">Log In</button>
+   <p class="sub" style="margin-top:30px">or continue with</p>
+   <div class="row" style="justify-content:center;margin:18px"><button class="field" style="width:48px;margin:0">G</button><button class="field" style="width:48px;margin:0">●</button><button class="field" style="width:48px;margin:0">✉</button></div>
+   <p class="sub">Don't have an account? <button class="link" onclick="go('register')">Sign Up</button></p>
+  </section>
+
+  <section id="register" class="screen center">
+   <div class="row"><button class="link" onclick="go('login')">‹ Back</button><span class="muted">TaskMate</span></div>
+   <h2 style="margin-top:35px">Create Account</h2><p class="sub">Join TaskMate and start organizing your tasks!</p>
+   <div class="avatar">＋</div>
+   <input class="field" placeholder="Full name"><input class="field" placeholder="Email address" type="email"><input class="field" placeholder="Password" type="password"><input class="field" placeholder="Course / Year (optional)">
+   <button class="btn" onclick="go('dashboard')">Sign Up</button>
+   <p class="sub" style="margin-top:20px">Already have an account? <button class="link" onclick="go('login')">Log In</button></p>
+  </section>
+
+  <section id="dashboard" class="screen">
+   <div class="hero"><div class="row"><span>9:41</span><span>♧</span></div><h2 style="color:white;margin-top:26px">Hello, Mark!</h2><div class="muted" style="font-size:13px">Let's complete your tasks today.</div>
+    <div class="stats"><div class="stat"><b id="total">5</b><small>Total Tasks</small></div><div class="stat"><b id="completed">2</b><small>Completed</small></div><div class="stat"><b id="pending">3</b><small>Pending</small></div></div>
+   </div>
+   <div class="row"><h3>Upcoming Deadlines</h3><button class="link" onclick="go('tasks')">See all ›</button></div>
+   <div class="card deadline"><div class="row"><b style="font-size:12px;color:#d94c72">Dec 15</b><div style="flex:1;margin-left:10px"><b style="font-size:13px">Project Report</b><div class="muted" style="font-size:11px">IT 101</div></div>›</div></div>
+   <div class="row"><h3>Today's Tasks</h3><button class="link" onclick="go('tasks')">See all ›</button></div>
+   <div id="dashTasks"></div>
+  </section>
+
+  <section id="tasks" class="screen">
+   <div class="row"><h2>My Tasks</h2><button class="link" style="font-size:26px" onclick="addTask()">＋</button></div>
+   <div class="tabs"><button class="selected" onclick="filterTasks('All',this)">All</button><button onclick="filterTasks('Pending',this)">Pending</button><button onclick="filterTasks('Completed',this)">Completed</button></div>
+   <div id="taskList"></div>
+   <p class="footer-note">Tap the circle to mark a task complete.</p>
+  </section>
+
+  <section id="calendar" class="screen">
+   <h2 class="center">Calendar</h2>
+   <div class="tabs"><button class="selected">Month</button><button>Week</button><button>Day</button></div>
+   <div class="row"><button class="link">‹</button><b>December 2026</b><button class="link">›</button></div>
+   <div class="calendar">
+    <span class="day">Sun</span><span class="day">Mon</span><span class="day">Tue</span><span class="day">Wed</span><span class="day">Thu</span><span class="day">Fri</span><span class="day">Sat</span>
+    <span class="muted">29</span><span class="muted">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+    <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+    <span>13</span><span>14</span><span class="chosen">15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+    <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+    <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="muted">1</span><span class="muted">2</span>
+   </div>
+   <h3>Scheduled Tasks</h3>
+   <div class="card"><b style="font-size:13px">● Project Report</b><div class="muted" style="font-size:11px;margin:5px 0 0 16px">All day · IT 101</div></div>
+   <div class="card"><b style="font-size:13px">● Study for Finals</b><div class="muted" style="font-size:11px;margin:5px 0 0 16px">10:00 AM · Library</div></div>
+  </section>
+
+  <section id="profile" class="screen">
+   <div class="row"><h2>Profile</h2><button class="link" onclick="alert('Settings are a visual demo.')">⚙</button></div>
+   <div class="avatar">M</div><div class="center"><b>Mark James Nanquil</b><div class="muted" style="font-size:12px;margin-top:5px">BSIT Student</div></div>
+   <div style="margin-top:28px">
+    <div class="menu" onclick="alert('Edit profile is a visual demo.')">✎ &nbsp; Edit Profile <span>›</span></div>
+    <div class="menu" onclick="alert('App settings are a visual demo.')">⚙ &nbsp; App Settings <span>›</span></div>
+    <div class="menu" onclick="alert('Notification preferences are a visual demo.')">♢ &nbsp; Notifications <span>●</span></div>
+    <div class="menu" onclick="alert('Help and support is a visual demo.')">? &nbsp; Help & Support <span>›</span></div>
+    <div class="menu" onclick="alert('TaskMate version 1.0')">ⓘ &nbsp; About TaskMate <span>›</span></div>
+   </div>
+   <button class="btn" style="background:#eef1fa;color:#d94c72;margin-top:24px" onclick="go('login')">Log Out</button>
+  </section>
+
+  <nav id="bottom" class="bottom" style="display:none">
+   <button data-screen="dashboard" onclick="go('dashboard')"><strong>⌂</strong>Home</button>
+   <button data-screen="tasks" onclick="go('tasks')"><strong>☑</strong>Tasks</button>
+   <button data-screen="calendar" onclick="go('calendar')"><strong>▦</strong>Calendar</button>
+   <button data-screen="profile" onclick="go('profile')"><strong>●</strong>Profile</button>
+  </nav>
+ </div>
+ <p class="footer-note">Demo prototype · Sample student information and tasks · No account or backend required</p>
+</div>
+<script>
+let tasks=[
+ {name:"Finish Web Dev Project",date:"Dec 14",priority:"HIGH",done:false},
+ {name:"Study for Finals",date:"Dec 13",priority:"HIGH",done:false},
+ {name:"Read Chapter 7",date:"Dec 12",priority:"DONE",done:true},
+ {name:"Group Project Meeting",date:"Dec 15",priority:"MEDIUM",done:false},
+ {name:"Database Assignment",date:"Dec 18",priority:"LOW",done:true}
+];
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+ const showNav=!['login','register'].includes(id);
+ document.getElementById('bottom').style.display=showNav?'flex':'none';
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));
+ if(id==='tasks')renderTasks('All'); if(id==='dashboard')renderDash();
+}
+function renderTasks(filter='All'){
+ const list=document.getElementById('taskList');list.innerHTML='';
+ tasks.filter(t=>filter==='All'||(filter==='Completed'?t.done:!t.done)).forEach((t,i)=>{
+  const idx=tasks.indexOf(t), el=document.createElement('div');el.className='card task';
+  el.innerHTML=`<span class="check ${t.done?'done':''}" role="button" aria-label="Toggle task"></span><div class="tasktext">${t.name}<small>${t.date}</small></div><span class="pill">${t.done?'DONE':t.priority}</span>`;
+  el.querySelector('.check').onclick=()=>{tasks[idx].done=!tasks[idx].done;renderTasks(filter);updateStats();};
+  list.appendChild(el);
+ });
+}
+function renderDash(){
+ const d=document.getElementById('dashTasks');d.innerHTML='';
+ tasks.slice(0,3).forEach((t,i)=>{const el=document.createElement('div');el.className='card task';el.innerHTML=`<span class="check ${t.done?'done':''}"></span><div class="tasktext">${t.name}<small>${t.date}</small></div><span class="pill">${t.done?'DONE':t.priority}</span>`;el.querySelector('.check').onclick=()=>{t.done=!t.done;renderDash();updateStats();};d.appendChild(el);});
+}
+function updateStats(){
+ document.getElementById('total').textContent=tasks.length;
+ document.getElementById('completed').textContent=tasks.filter(t=>t.done).length;
+ document.getElementById('pending').textContent=tasks.filter(t=>!t.done).length;
+}
+function filterTasks(f,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');renderTasks(f);}
+function addTask(){
+ const name=prompt('Enter a task name:');if(!name||!name.trim())return;
+ const date=prompt('Enter a due date (e.g. Dec 20):','Dec 20')||'No date';
+ tasks.unshift({name:name.trim(),date,priority:'MEDIUM',done:false});renderTasks('All');updateStats();
+}
+renderTasks();renderDash();updateStats();
+</script>
+</body></html>
